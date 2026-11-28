@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Form Received | Semi-Private Lessons | The Vball Network</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;800;900&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--black:#050608;--panel:#0C0E13;--gold:#F6C400;--pink:#F1146E;--blue:#6FA0FF;--indigo:#8A8FFF;
+  --display:'Anton','Impact','Arial Narrow',Inter,sans-serif;--body:'Inter',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace}
+*{margin:0;padding:0;box-sizing:border-box}
+html{overflow-x:hidden}
+body{background:var(--black);color:#fff;font-family:var(--body);font-weight:600;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+h1,h2,h3{font-family:var(--display);font-weight:400;text-transform:uppercase;letter-spacing:.5px;line-height:.98}
+.wrap{max-width:1100px;margin:0 auto;padding:0 24px;position:relative}
+.top{background:var(--black);border-bottom:1px solid #1b1e26}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:108px}.logo-link{display:flex;align-items:center}
+.top img{height:92px;width:auto}
+.top a{color:var(--gold);font-family:var(--mono);font-size:12px;letter-spacing:2px;text-transform:uppercase;text-decoration:none;font-weight:700}
+.kick{font-family:var(--mono);font-size:13px;letter-spacing:3px;text-transform:uppercase;font-weight:700;margin-bottom:16px;display:block;opacity:.85}
+
+/* HERO block */
+.hero{background:var(--pink);color:#fff;position:relative;padding:76px 0 150px;clip-path:polygon(0 0,100% 0,100% calc(100% - 56px),0 100%);overflow:hidden}
+.hero:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 90% 0%,rgba(255,255,255,.28),transparent 45%)}
+.hero .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(60px,10.5vw,150px)}
+.hero h1 span{color:#050608}
+.hero p.big{font-size:22px;line-height:1.45;font-weight:700;max-width:540px;margin-top:22px}
+.check{width:min(300px,60vw);aspect-ratio:1;border-radius:50%;background:var(--gold);border:6px solid #050608;box-shadow:12px 12px 0 #050608;display:flex;align-items:center;justify-content:center;margin:0 auto;transform:rotate(-8deg);animation:pop .7s cubic-bezier(.3,1.6,.6,1) both}
+.check svg{width:62%;height:62%}
+@keyframes pop{from{transform:scale(.2) rotate(-40deg);opacity:0}to{transform:rotate(-8deg);opacity:1}}
+
+/* ticker */
+.ticker{background:var(--gold);color:#050608;overflow:hidden;white-space:nowrap;border-top:3px solid #050608;border-bottom:3px solid #050608;transform:rotate(-1.2deg);margin:-62px -20px 0;position:relative;z-index:6}
+.ticker div{display:inline-block;padding:12px 0;font-family:var(--display);font-size:26px;letter-spacing:1px;animation:tick 26s linear infinite}
+.ticker span{margin:0 18px}.ticker i{font-style:normal;color:var(--pink)}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* blocks */
+.block{position:relative;padding:130px 0;margin-top:-54px;clip-path:polygon(0 54px,100% 0,100% calc(100% - 54px),0 100%)}
+.block.gold{background:var(--gold);color:#050608;z-index:3}
+.block.blue{background:var(--blue);color:#050608;z-index:2}
+.block.dark{background:var(--panel);color:#fff;z-index:1;padding-bottom:150px}
+.block h2{font-size:clamp(42px,6.4vw,88px);margin-bottom:26px}
+.gold h2 span{color:var(--pink)}.blue h2 span{color:#fff}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.step{background:#fff;color:#050608;border-radius:28px;padding:28px 24px;border:3px solid #050608;box-shadow:7px 7px 0 #050608}
+.step:nth-child(1){transform:rotate(-1.2deg)}.step:nth-child(2){background:var(--pink);color:#fff;transform:rotate(.8deg)}.step:nth-child(3){background:#050608;color:#fff;transform:rotate(-.6deg)}
+.step i{font-style:normal;font-family:var(--display);font-size:80px;line-height:.8;display:block}
+.step b{display:block;font-family:var(--display);font-weight:400;font-size:30px;text-transform:uppercase;margin:12px 0 8px}
+.step span{font-size:16px;line-height:1.4;font-weight:700}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:center}
+.btns{display:flex;flex-wrap:wrap;gap:14px;margin-top:26px}
+.btn{display:inline-block;text-decoration:none;font-family:var(--display);font-size:26px;text-transform:uppercase;letter-spacing:.5px;padding:18px 28px;border-radius:999px;border:3px solid #050608;box-shadow:6px 6px 0 #050608;transition:transform .15s}
+.btn:hover{transform:translate(-2px,-3px)}
+.btn.b1{background:#050608;color:var(--gold)}.btn.b2{background:#fff;color:#050608}
+.frame{border-radius:34px;padding:12px;background:var(--fc);box-shadow:0 0 60px var(--fc);transform:rotate(2deg)}
+.frame img{border-radius:24px;width:100%;aspect-ratio:4/3.4;object-fit:cover}
+.found{background:var(--pink);color:#fff;border-radius:30px;padding:34px;border:3px solid #fff;box-shadow:8px 8px 0 var(--gold);max-width:760px}
+.found h3{font-size:clamp(32px,4.6vw,54px)}.found h3 s{opacity:.55}.found h3 em{font-style:normal;color:var(--gold)}
+.found p{font-size:17px;margin-top:10px;font-weight:700}
+.dark h2{color:#fff}.dark h2 span{color:var(--gold)}
+.dark .follow{margin-top:34px;font-size:19px;color:#cfd3dc;font-weight:700}
+.dark .follow a{color:var(--gold)}
+footer{background:var(--black);padding:28px 0 40px;text-align:center;color:#6c7380;font-size:13px}
+footer a{color:#9aa0ad}
+#conf{position:fixed;inset:0;pointer-events:none;z-index:60}
+@media (max-width:860px){
+  .hero{padding:48px 0 130px}
+  .hero .wrap,.row2{grid-template-columns:1fr}
+  .check{width:200px}
+  .steps{grid-template-columns:1fr}
+  .block{padding:110px 0}
+}
+@media (prefers-reduced-motion:reduce){.ticker div{animation:none}.check{animation:none}}
+
+.skip{margin-top:54px;background:#fff;color:#050608;border:3px solid #050608;border-radius:30px;box-shadow:10px 10px 0 #050608;padding:38px 40px;transform:rotate(-1deg);position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:34px;align-items:center}
+.skip .badge{position:absolute;top:-22px;right:30px;background:var(--gold);color:#050608;font-family:var(--display);text-transform:uppercase;font-size:20px;padding:8px 16px;border-radius:999px;border:3px solid #050608;transform:rotate(4deg);box-shadow:4px 4px 0 #050608}
+.skip h3{font-family:var(--display);text-transform:uppercase;font-size:clamp(36px,5vw,60px);line-height:1;color:var(--pink)}
+.skip p{margin-top:14px;font-size:17px;line-height:1.55;font-weight:600}
+.skip ol{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.skip li{display:flex;gap:12px;align-items:center;background:#f4f4f6;border-radius:16px;padding:12px 16px;font-weight:800;font-size:15px;border:2px solid #050608}
+.skip li i{font-style:normal;flex:0 0 30px;height:30px;border-radius:50%;background:#050608;color:var(--gold);display:flex;align-items:center;justify-content:center;font-family:var(--display);font-size:16px}
+.skip .acts{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.skip .acts a{display:inline-block;text-decoration:none;font-family:var(--display);text-transform:uppercase;font-size:22px;padding:15px 26px;border-radius:999px;border:3px solid #050608;box-shadow:5px 5px 0 #050608;transition:transform .15s}
+.skip .acts a:hover{transform:translate(-2px,-3px)}
+.skip .a1{background:var(--pink);color:#fff}.skip .a2{background:var(--gold);color:#050608}
+.skip .acts small{font-weight:700;font-size:13px;color:#555;flex:1 1 220px}
+.mini{color:var(--gold);font-weight:800;text-decoration:underline;text-underline-offset:3px}
+@media (max-width:860px){.skip{grid-template-columns:1fr;padding:30px 22px;transform:none}.skip .acts a{width:100%;text-align:center}}
+.follow a.mini{}.btn.pay{background:var(--gold);color:#050608}body:not(.is-paid) .st-paid{display:none!important}.is-paid .st-wait{display:none!important}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.skipl{position:absolute;left:-999px;top:8px;z-index:9999;background:#fff;color:#000;padding:10px 16px;border-radius:8px;font-weight:800;text-decoration:none}.skipl:focus{left:8px}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #050608;outline-offset:3px;box-shadow:0 0 0 6px #fff}
+.btn.pay.used{opacity:.55;pointer-events:none;cursor:default}
+</style>
+</head>
+<body>
+<a class="skipl" href="#main">Skip to main content</a>
+<canvas id="conf" aria-hidden="true"></canvas>
+<div class="top" role="banner"><div class="wrap"><a href="index.html" class="logo-link" aria-label="The Vball Network, go to home page"><img src="images/logo.webp" alt="The Vball Network"></a><a href="https://app.joinit.com/o/the-vball-network" target="_blank" rel="noopener">Memberships →</a></div></div>
+
+<main id="main">
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="kick st-wait">Last step</span><span class="kick st-paid">Form received</span>
+      <h1 class="st-wait">Almost <span>there,</span><br><span class="nmx" style="color:var(--gold)">athlete</span>!</h1>
+      <h1 class="st-paid">Got <span>it,</span><br><span class="nmx" style="color:var(--gold)">athlete</span>!</h1>
+      <p class="big st-wait">We received your form. One more step: complete your payment on Join It to lock in your spot. Checkout opens in a new tab, and Join It emails your payment confirmation.</p>
+      <p class="big st-paid">We received your form. An automated email with the lesson info is on its way to your inbox. If you don't see it, check your spam or promotions folder.</p>
+      <div class="btns st-wait"><a class="btn pay" id="payBtn" target="_blank" rel="noopener" href="https://app.joinit.com/o/the-vball-network/kyse4t9vQQC67PFHP">Continue to payment →</a></div>
+      <div class="sr-only" id="payLive" role="status" aria-live="polite"></div>
+      <div class="st-wait after" id="afterPay" style="display:none;margin-top:22px;background:#050608;color:#fff;border-radius:22px;padding:20px 24px;max-width:560px"><p style="margin:0;font-weight:700;line-height:1.5">Checkout opened in a new tab. Your payment confirmation will come from Join It by email. You can close this page after you pay. Closed it by accident? Email coachnahlavball.net@gmail.com and we'll help within 48 hours.</p></div>
+    </div>
+    <div class="check" aria-hidden="true"><svg viewBox="0 0 100 100" fill="none" stroke="#050608" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"><path d="M18 54 L42 76 L83 26"/></svg></div>
+  </div>
+</section>
+<section id="memNote" style="background:#050608;color:#fff;padding:26px 0 34px">
+  <div class="wrap" style="display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap">
+    <p style="margin:0;font-size:17px;line-height:1.5;font-weight:600;max-width:680px"><b style="color:var(--gold)" id="memHead">Want to train every week?</b> <span id="memBody">Take a look at our memberships so you know your options.</span></p>
+    <a href="https://app.joinit.com/o/the-vball-network" target="_blank" rel="noopener" style="display:inline-block;text-decoration:none;font-family:'Anton',sans-serif;letter-spacing:.02em;text-transform:uppercase;font-size:16px;padding:14px 26px;border-radius:999px;background:var(--gold);color:#050608;border:2px solid var(--pink)">See memberships →</a>
+  </div>
+</section>
+
+<div class="ticker" aria-hidden="true"><div><span>FORM RECEIVED</span><i>●</i><span>LESSONS</span><i>●</i><span>SEE YOU SOON</span><i>●</i><span>FORM RECEIVED</span><i>●</i><span>LESSONS</span><i>●</i><span>SEE YOU SOON</span><i>●</i><span>FORM RECEIVED</span><i>●</i><span>LESSONS</span><i>●</i><span>SEE YOU SOON</span><i>●</i><span>FORM RECEIVED</span><i>●</i><span>LESSONS</span><i>●</i><span>SEE YOU SOON</span><i>●</i></div></div>
+
+<section class="block gold">
+  <div class="wrap">
+    <span class="kick">What happens next</span>
+    <h2>Here's the <span>plan.</span></h2>
+    <div class="steps st-wait">
+      <div class="step"><i>1</i><b>Continue to payment</b><span>Tap the button to open Join It.</span></div>
+      <div class="step"><i>2</i><b>Complete checkout</b><span>Pay securely on Join It to lock in your spot.</span></div>
+      <div class="step"><i>3</i><b>Come back here</b><span>Join It emails your payment confirmation. You can close this page after you pay.</span></div>
+    </div>
+    <div class="btns st-wait"><a class="btn pay" target="_blank" rel="noopener" href="https://app.joinit.com/o/the-vball-network/kyse4t9vQQC67PFHP" data-pay>Continue to payment →</a></div>
+    <div class="steps st-paid">
+      <div class="step"><i>1</i><b>Check your email</b><span>Your automated email should arrive shortly. If you don't see it, check your spam or promotions folder.</span></div>
+      <div class="step"><i>2</i><b>Read the details</b><span>The email has the information you need, including how to register or take the next step.</span></div>
+      <div class="step"><i>3</i><b>Give us 48 hours</b><span>We'll reach out within 48 hours with anything else you need.</span></div>
+    </div>
+
+    <div class="skip" id="skip" style="display:block">
+      <span class="badge">Heads up</span>
+      <h3>Please give us 48 hours</h3>
+      <p>We received your form. Coach Nahla will reach out by email or phone within 48 hours, so please give us that time to respond. Keep an eye on your inbox, including your spam or promotions folder.</p>
+    </div>
+  </div>
+</section>
+
+<section class="block blue">
+  <div class="wrap row2">
+    <div>
+      <span class="kick">While you wait</span>
+      <h2>Meet the <span>culture.</span></h2>
+      <p style="font-size:20px;line-height:1.5;font-weight:700;max-width:480px">Real athletes. Real gym. Real culture. See what a better volleyball community looks like.</p>
+      <div class="btns">
+        <a class="btn b1" href="index.html">Back to lessons</a>
+        <a class="btn b2" href="https://www.instagram.com/thevballnet.work" target="_blank" rel="noopener">Follow us</a>
+      </div>
+    </div>
+    <div class="frame" style="--fc:var(--pink)"><img src="girls-three.jpg" alt="Small group of four athletes" style="object-position:center 40%"></div>
+  </div>
+</section>
+
+<section class="block dark">
+  <div class="wrap">
+    <span class="kick" style="color:var(--gold)">Want more?</span>
+    <h2>Train <span>every week.</span></h2>
+    <div class="found">
+      <h3 data-founding>Founding member: <s>$149</s> <em>$119/mo</em></h3>
+      <p>Memberships bundle weekly training, open gym and more. <span data-founding>Join before 01/01/27 and your price is locked in for as long as you stay enrolled.</span></p>
+      <div class="btns"><a class="btn b2" href="https://app.joinit.com/o/the-vball-network" target="_blank" rel="noopener">Find my membership fit</a></div>
+    </div>
+    <p class="follow">Questions? Email <a href="mailto:coachnahlavball.net@gmail.com">coachnahlavball.net@gmail.com</a> or find us at <a href="https://www.instagram.com/thevballnet.work" target="_blank" rel="noopener">@thevballnet.work</a>.</p>
+  </div>
+</section>
+</main>
+<footer><div class="wrap">© 2026 Coach Nahla Vball Network · Delaware &amp; surrounding areas<br><a href="privacy.html">Privacy Policy</a> · <a href="no-recruiting.html">No-Recruiting Policy</a></div></footer>
+
+<script>
+(function(){
+  try{
+    var n=new URLSearchParams(location.search).get('name');
+    if(n){document.querySelectorAll('.nmx').forEach(function(x){x.textContent=n.slice(0,24)})}
+    var paid=new URLSearchParams(location.search).get('paid')==='1';
+    document.body.classList.add(paid?'is-paid':'is-wait');
+    var lead={};try{lead=JSON.parse(sessionStorage.getItem('vbn_lead')||'{}')}catch(e){}
+    if(lead.m){var mh=document.getElementById('memHead'),mb=document.getElementById('memBody');if(mh)mh.textContent="You said you're interested in weekly training.";if(mb)mb.textContent='Take a look at our memberships so you know your options. Coach Nahla may reach out about them too.'}
+    var q=new URLSearchParams();if(lead.f)q.set('first_name',lead.f);if(lead.l)q.set('last_name',lead.l);if(lead.e)q.set('email',lead.e);
+    var qs=q.toString();
+    /* Payment-step tracking: sends a note to this program's Formspree form so you can compare against Join It. */
+    var FS='https://formspree.io/f/mdekgywd';
+    function ping(status){
+      try{
+        fetch(FS,{method:'POST',keepalive:true,headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({
+          source:'semi-private-payment-step',interest:'Lessons',payment_step:status,
+          _subject:'Payment step ('+status+'): '+((lead.f||'')+' '+(lead.l||'')).trim()+' - Lessons',
+          name:((lead.f||'')+' '+(lead.l||'')).trim()||(n||''),first_name:lead.f||n||'',last_name:lead.l||'',email:lead.e||'',
+          note:'Self-reported on the thank-you page. Confirm payment in Join It.'})});
+      }catch(e){}
+    }
+    var PK='vbn_pay_'+location.pathname.split('/').pop();
+    function markUsed(){document.querySelectorAll('a.pay').forEach(function(a){a.classList.add('used');a.setAttribute('aria-disabled','true');a.setAttribute('tabindex','-1');a.textContent='Checkout opened \u2713'});var m=document.getElementById('afterPay');if(m)m.style.display='block'}
+    document.querySelectorAll('a.pay').forEach(function(a){a.addEventListener('click',function(e){
+      if(a.classList.contains('used')){e.preventDefault();return}
+      ping('opened checkout');
+      try{sessionStorage.setItem(PK,'1')}catch(x){}
+      var lv=document.getElementById('payLive');if(lv)lv.textContent='Checkout opened in a new tab. Your payment confirmation will come from Join It by email.';
+      setTimeout(markUsed,60);
+    })});
+    try{if(sessionStorage.getItem(PK)==='1')markUsed()}catch(x){}
+    if(qs)document.querySelectorAll('a.pay').forEach(function(a){a.href+='?'+qs});
+  }catch(e){}
+  // confetti burst in brand colors
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var c=document.getElementById('conf'),x=c.getContext('2d');
+  function size(){c.width=innerWidth;c.height=innerHeight}size();addEventListener('resize',size);
+  var cols=['#F1146E','#F6C400','#6FA0FF','#8A8FFF','#ffffff'],P=[];
+  for(var i=0;i<140;i++){P.push({x:innerWidth/2+(Math.random()-.5)*140,y:innerHeight*.35,vx:(Math.random()-.5)*16,vy:-Math.random()*16-4,w:6+Math.random()*8,h:10+Math.random()*10,r:Math.random()*6,vr:(Math.random()-.5)*.4,c:cols[i%cols.length]})}
+  var t=0;
+  (function loop(){
+    x.clearRect(0,0,c.width,c.height);
+    P.forEach(function(p){p.vy+=.35;p.x+=p.vx;p.y+=p.vy;p.vx*=.992;p.r+=p.vr;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.w/2,-p.h/2,p.w,p.h);x.restore()});
+    if(++t<200)requestAnimationFrame(loop);else x.clearRect(0,0,c.width,c.height);
+  })();
+})();
+</script>
+<script>/*founding-expiry*/(function(){try{if(new Date()<new Date(2027,0,1))return;document.querySelectorAll("[data-founding]").forEach(function(e){e.style.display="none"});document.querySelectorAll("[data-after]").forEach(function(e){e.innerHTML=e.getAttribute("data-after")})}catch(x){}})();</script>
+</body>
+</html>

@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Semi-Private Lessons | The Vball Network</title>
+<meta name="description" content="Small-group lessons for friends, teammates and siblings.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;800;900&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --black:#050608; --panel:#0C0E13; --gold:#F6C400; --pink:#F1146E; --blue:#6FA0FF; --indigo:#8A8FFF; --white:#fff;
+  --display:'Anton','Impact','Arial Narrow',Inter,sans-serif;
+  --body:'Inter',system-ui,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{background:var(--black);color:#fff;font-family:var(--body);font-weight:600;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+button{font-family:inherit;cursor:pointer;border:0}
+h1,h2,h3{font-family:var(--display);font-weight:400;text-transform:uppercase;letter-spacing:.5px;line-height:.98}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px;position:relative}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:50;background:rgba(5,6,8,.92);backdrop-filter:blur(8px);border-bottom:1px solid #1b1e26}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:108px}.logo-link{display:flex;align-items:center}
+.top img{height:92px;width:auto}
+.top .pill{font-family:var(--mono);font-size:12px;letter-spacing:2px;text-transform:uppercase;background:var(--gold);color:#050608;padding:9px 14px;border-radius:999px;font-weight:700}
+
+/* ticker */
+.ticker{background:var(--gold);color:#050608;overflow:hidden;white-space:nowrap;border-top:3px solid #050608;border-bottom:3px solid #050608;transform:rotate(-1.2deg);margin:-6px -20px 0;position:relative;z-index:5}
+.ticker div{display:inline-block;padding:12px 0;font-family:var(--display);font-size:26px;letter-spacing:1px;animation:tick 28s linear infinite}
+.ticker span{margin:0 18px}.ticker i{font-style:normal;color:var(--pink)}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* HERO */
+.hero{position:relative;padding:54px 0 90px;background:
+  radial-gradient(circle at 85% 8%,rgba(241,20,110,.42),transparent 46%),
+  radial-gradient(circle at 0% 100%,rgba(111,160,255,.25),transparent 48%),var(--black);overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:center}
+.tag{display:inline-block;font-family:var(--mono);font-size:13px;letter-spacing:2.5px;text-transform:uppercase;background:var(--pink);color:#fff;padding:10px 16px;border-radius:999px;margin-bottom:22px;font-weight:700}
+.hero h1{font-size:clamp(44px,6vw,92px)}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.hero h1 u{text-decoration:none;color:var(--pink)}
+.hero .sub{font-size:19px;color:#cfd3dc;margin:20px 0 26px;max-width:560px;line-height:1.45}
+.hero .sub b{color:#fff}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:640px}
+.opt{position:relative;text-align:left;border-radius:22px;padding:20px 20px 18px;color:#050608;background:var(--c);transition:transform .18s,box-shadow .18s;box-shadow:6px 6px 0 #000;border:3px solid #050608;overflow:hidden}
+.opt:nth-child(odd){transform:rotate(-1deg)}.opt:nth-child(even){transform:rotate(1deg)}
+.opt:hover,.opt:focus-visible{transform:translate(-3px,-5px) rotate(0);box-shadow:10px 11px 0 #000;outline:none}
+.opt:active{transform:translate(2px,3px);box-shadow:2px 2px 0 #000}
+.opt b{display:block;font-family:var(--display);font-weight:400;font-size:30px;text-transform:uppercase;letter-spacing:.5px;line-height:1}
+.opt span{display:block;font-size:14.5px;font-weight:700;margin-top:7px;line-height:1.25}
+.opt .n{position:absolute;right:12px;top:6px;font-family:var(--display);font-size:54px;opacity:.16;line-height:1}
+.hero .micro{margin-top:22px;font-size:14px;color:#9aa0ad;display:flex;gap:18px;flex-wrap:wrap}
+.hero .micro span:before{content:"✓ ";color:var(--gold);font-weight:900}
+.photo{position:relative}
+.frame{border-radius:34px;padding:12px;background:var(--fc,var(--pink));box-shadow:0 0 70px var(--fc,var(--pink));transform:rotate(2.2deg)}
+.frame img{border-radius:24px;width:100%;height:100%;object-fit:cover}
+.photo .frame{aspect-ratio:4/4.6}
+.sticker{position:absolute;z-index:3;font-family:var(--display);text-transform:uppercase;text-align:center;line-height:1;border:3px solid #050608;box-shadow:5px 5px 0 #000}
+.sticker.a{left:-26px;bottom:34px;background:var(--gold);color:#050608;border-radius:20px;padding:16px 18px;font-size:27px;transform:rotate(-7deg)}
+.sticker.a small{display:block;font-family:var(--body);font-size:12px;font-weight:800;margin-top:6px;letter-spacing:.3px}
+.sticker.b{right:-14px;top:-18px;background:#fff;color:var(--pink);border-radius:50%;width:112px;height:112px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:33px;transform:rotate(10deg)}
+.sticker.b small{font-family:var(--body);font-size:11px;font-weight:800;color:#050608;margin-top:3px}
+
+/* floating shapes */
+.shape{position:absolute;pointer-events:none;opacity:.9}
+.s1{width:90px;height:90px;border-radius:50%;background:var(--gold);left:3%;top:12%;opacity:.22}
+.s2{width:60px;height:60px;border:10px solid var(--blue);border-radius:50%;right:6%;bottom:8%;opacity:.5}
+.s3{font-family:var(--display);font-size:90px;color:var(--pink);left:46%;top:2%;opacity:.35}
+
+/* color blocks */
+.block{position:relative;padding:130px 0 130px;margin-top:-56px;clip-path:polygon(0 54px,100% 0,100% calc(100% - 54px),0 100%)}
+.block.pink{background:var(--pink);color:#fff;z-index:4}
+.block.gold{background:var(--gold);color:#050608;z-index:3}
+.block.blue{background:var(--blue);color:#050608;z-index:2}
+.block.dark{background:var(--panel);color:#fff;z-index:1}
+.block .grid2{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.block h2{font-size:clamp(44px,6.4vw,92px);margin-bottom:20px}
+.block p.big{font-size:21px;line-height:1.5;font-weight:700;max-width:520px}
+.block .kick{font-family:var(--mono);font-size:13px;letter-spacing:3px;text-transform:uppercase;font-weight:700;margin-bottom:16px;display:block;opacity:.85}
+.pink h2 span{color:#050608}.gold h2 span{color:var(--pink)}.blue h2 span{color:#fff}
+.bignum{font-family:var(--display);font-size:clamp(110px,18vw,260px);line-height:.8;position:absolute;right:3%;top:90px;opacity:.14;pointer-events:none}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.chip{background:#050608;color:#fff;border-radius:999px;padding:11px 18px;font-size:15px;font-weight:800;transform:rotate(-1.5deg)}
+.chip:nth-child(even){transform:rotate(1.5deg);background:#fff;color:#050608}
+.gold .chip:nth-child(even){background:var(--pink);color:#fff}
+
+/* flow bars */
+.bars{display:flex;flex-direction:column;gap:16px}
+.bar{display:flex;align-items:center;gap:22px;background:#050608;color:#fff;border-radius:26px;padding:22px 26px;box-shadow:7px 7px 0 var(--pink);border:3px solid #050608}
+.bar:nth-child(2){background:#fff;color:#050608;box-shadow:7px 7px 0 #050608;margin-left:26px}
+.bar:nth-child(3){background:var(--blue);color:#050608;margin-left:52px;box-shadow:7px 7px 0 #050608}
+.bar b{font-family:var(--display);font-weight:400;font-size:46px;min-width:140px;line-height:1}
+.bar span{font-size:17px;font-weight:700;line-height:1.25}
+
+/* collage */
+.collage{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:92px;gap:18px}
+.collage figure{position:relative;margin:0}
+.collage .f{border-radius:26px;padding:9px;background:var(--fc);box-shadow:0 0 36px color-mix(in srgb,var(--fc) 55%,transparent)}
+.collage img{width:100%;height:100%;object-fit:cover;border-radius:18px;display:block}
+.collage .a{grid-column:1/8;grid-row:1/5;transform:rotate(-1deg)}
+.collage .b{grid-column:8/13;grid-row:1/5;transform:rotate(1.2deg)}
+.collage .e{grid-column:1/8;grid-row:5/8;transform:rotate(.8deg)}
+.collage .d{grid-column:8/13;grid-row:5/8;transform:rotate(-1.2deg)}
+.collage .t{grid-column:7/9;grid-row:4/6;z-index:3;align-self:center;justify-self:center;width:150px;height:84px;background:#fff;color:var(--pink);border-radius:20px;display:flex;align-items:center;justify-content:center;text-align:center;transform:rotate(5deg);border:3px solid #050608;box-shadow:5px 5px 0 #050608}
+.collage .t b{font-family:var(--display);font-weight:400;font-size:36px;display:block;line-height:1}
+.collage .t span{font-size:10.5px;font-weight:800;color:#050608;letter-spacing:.8px}
+
+/* ways in */
+.ways{display:grid;grid-template-columns:repeat(2,1fr);gap:26px;margin-top:38px}
+.way{border-radius:28px;padding:34px 34px 32px;color:#050608;background:var(--c);border:3px solid #050608;box-shadow:7px 7px 0 #000;display:flex;flex-direction:column;gap:0}
+.way:nth-child(1){transform:rotate(-1.2deg)}.way:nth-child(2){transform:rotate(.9deg)}.way:nth-child(3){transform:rotate(-.6deg)}.way:nth-child(4){transform:rotate(1.2deg)}
+.way b{font-family:var(--display);font-weight:400;font-size:46px;text-transform:uppercase;line-height:1;margin-bottom:18px;padding-bottom:16px;border-bottom:3px solid #050608}
+.way span{font-size:18px;font-weight:700;line-height:1.5}
+.found{margin-top:42px;background:var(--pink);color:#fff;border-radius:30px;padding:30px 34px;display:flex;gap:30px;align-items:center;justify-content:space-between;flex-wrap:wrap;border:3px solid #fff;box-shadow:8px 8px 0 var(--gold)}
+.found h3{font-size:clamp(30px,4vw,48px)}
+.found h3 s{opacity:.55}
+.found h3 em{font-style:normal;color:var(--gold)}
+.found p{font-size:16px;margin-top:8px;font-weight:700;max-width:520px}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:34px}
+.step{background:#fff;color:#050608;border-radius:28px;padding:28px 24px;border:3px solid #050608;box-shadow:7px 7px 0 #050608;position:relative}
+.step:nth-child(2){background:var(--gold)}.step:nth-child(3){background:var(--pink);color:#fff}
+.step i{font-style:normal;font-family:var(--display);font-size:80px;line-height:.8;display:block;opacity:.9}
+.step b{display:block;font-family:var(--display);font-weight:400;font-size:30px;text-transform:uppercase;margin:12px 0 8px}
+.step span{font-size:16px;line-height:1.35;font-weight:700}
+
+/* final */
+.final{background:var(--black);padding:110px 0 150px;text-align:center;position:relative;overflow:hidden;margin-top:-56px;z-index:0}
+.final:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 0%,rgba(241,20,110,.45),transparent 55%)}
+.final h2{font-size:clamp(46px,8vw,112px);position:relative}
+.final h2 em{font-style:normal;color:var(--gold)}
+.final .opts{margin:36px auto 0;position:relative}
+footer{padding:26px 0 120px;text-align:center;color:#6c7380;font-size:13px;font-weight:600}
+footer a{color:#9aa0ad}
+
+/* SURVEY OVERLAY */
+#survey{position:fixed;inset:0;z-index:100;display:none;overflow-y:auto;background:var(--sc,var(--pink));color:var(--st,#fff);transition:background .35s}
+#survey.open{display:block}
+#survey .bgnum{position:fixed;font-family:var(--display);font-size:60vw;line-height:.8;right:-6vw;bottom:-8vw;opacity:.1;pointer-events:none;color:#050608}
+.sv-top{position:sticky;top:0;z-index:3;padding:18px 24px;display:flex;align-items:center;gap:16px;max-width:900px;margin:0 auto}
+.sv-top img{height:84px;width:auto;opacity:1;flex:none}
+@media(max-width:600px){.sv-top img{height:60px}.sv-top{padding:12px 16px;gap:12px}}
+.sv-bar{flex:1;height:14px;background:rgba(5,6,8,.2);border-radius:99px;overflow:hidden;border:2px solid #050608}
+.sv-bar i{display:block;height:100%;width:0;background:#050608;border-radius:99px;transition:width .4s}
+.sv-count{font-family:var(--mono);font-size:13px;font-weight:700;letter-spacing:1px}
+.sv-x{background:transparent;color:inherit;font-size:30px;line-height:1;padding:4px 8px;font-weight:800}
+.sv-body{max-width:900px;margin:0 auto;padding:18px 24px 80px;position:relative}
+.sv-q{font-size:clamp(40px,7vw,84px);margin:16px 0 8px}
+.sv-hint{font-size:18px;font-weight:700;opacity:.85;margin-bottom:26px}
+.sv-opts{display:grid;gap:14px}
+.sv-opts.two{grid-template-columns:1fr 1fr}
+.sv-o{display:flex;align-items:center;gap:16px;text-align:left;background:#050608;color:#fff;border-radius:22px;padding:20px 22px;font-size:20px;font-weight:800;border:3px solid #050608;box-shadow:6px 6px 0 rgba(0,0,0,.9);transition:transform .16s,background .16s,color .16s;line-height:1.2}
+.sv-o small{display:block;font-size:14px;font-weight:600;opacity:.75;margin-top:4px}
+.sv-o:hover,.sv-o:focus-visible{transform:translate(-3px,-4px);background:#fff;color:#050608;outline:none}
+.sv-o.sel{background:#fff;color:#050608;transform:scale(.98)}
+.sv-o .k{flex:0 0 auto;width:40px;height:40px;border-radius:50%;background:var(--sc);color:var(--st);display:flex;align-items:center;justify-content:center;font-family:var(--display);font-size:22px}
+.sv-back{margin-top:26px;background:transparent;color:inherit;font-weight:800;font-size:16px;text-decoration:underline;padding:8px 0}
+.sv-form{display:grid;gap:14px;max-width:560px}
+.sv-form .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.sv-form label{display:block;font-family:var(--mono);font-size:12px;letter-spacing:2px;text-transform:uppercase;margin-bottom:7px;font-weight:700}
+.sv-form input{width:100%;background:#fff;color:#050608;border:3px solid #050608;border-radius:16px;padding:16px 18px;font-size:18px;font-weight:700;font-family:inherit;outline:none}
+.sv-form select{width:100%;background:#fff;color:#050608;border:3px solid #050608;border-radius:16px;padding:16px 18px;font-size:18px;font-weight:700;font-family:inherit;outline:none}
+.sv-form input:focus{box-shadow:0 0 0 4px rgba(5,6,8,.35)}
+.sv-go{background:#050608;color:var(--gold);font-family:var(--display);font-size:30px;text-transform:uppercase;padding:20px 28px;border-radius:999px;margin-top:6px;box-shadow:6px 6px 0 rgba(0,0,0,.35);letter-spacing:.5px;transition:transform .15s}
+.sv-go:hover{transform:translate(-2px,-3px)}
+.sv-go[disabled]{opacity:.6;cursor:wait}
+.sv-club{display:grid;gap:10px}
+.sv-club .lbl{display:block;font-family:var(--mono);font-size:12px;letter-spacing:2px;text-transform:uppercase;font-weight:700}
+.sv-form .sv-ck{display:flex;gap:12px;align-items:flex-start;text-transform:none;letter-spacing:0;font-family:inherit;font-size:16px;font-weight:700;line-height:1.35;margin:0;cursor:pointer;background:rgba(255,255,255,.2);border:3px solid #050608;border-radius:16px;padding:12px 14px}
+.sv-form .sv-ck input{width:22px;height:22px;flex:none;padding:0;margin:1px 0 0;accent-color:#050608;box-shadow:none;border-radius:4px}
+.sv-form .sv-ck a{text-decoration:underline;color:inherit}
+.sv-form .sv-ck span.sv-sub{display:block;font-weight:600;font-size:13px;opacity:.85}
+.sv-err{background:#050608;color:#fff;padding:12px 16px;border-radius:14px;font-size:15px;display:none}
+.sv-fine{font-size:13px;opacity:.85;font-weight:600;line-height:1.4}
+.sv-thanks .sv-q{font-size:clamp(52px,10vw,120px)}
+.sv-thanks p{font-size:21px;font-weight:700;max-width:620px;line-height:1.4;margin:10px 0}
+.sv-card{background:#050608;color:#fff;border-radius:26px;padding:24px 26px;margin:24px 0 8px;max-width:620px;border:3px solid #fff}
+.sv-card b{color:var(--gold);font-family:var(--display);font-weight:400;font-size:28px;text-transform:uppercase;display:block;margin-bottom:6px}
+.sv-card span{font-size:16px;font-weight:600;line-height:1.4}
+.sv-link{display:inline-block;margin-top:18px;background:#050608;color:#fff;border-radius:999px;padding:16px 26px;font-weight:900;font-size:18px;text-decoration:none}
+.fade{animation:fin .4s both}
+@keyframes fin{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+
+/* mobile */
+@media (max-width:860px){
+  .hero{padding:34px 0 80px}
+  .hero .wrap,.block .grid2{grid-template-columns:1fr;gap:34px}
+  .photo{display:none}
+  .opts{grid-template-columns:1fr}
+  .opt b{font-size:28px}
+  .opt .n{font-size:44px}
+  .block{padding:110px 0 110px}
+  .ways{grid-template-columns:1fr}
+  .way{padding:28px 24px 26px}
+  .way b{font-size:40px}
+  .steps{grid-template-columns:1fr}
+  .collage{grid-template-columns:1fr;grid-auto-rows:auto;gap:18px}
+  .collage .a,.collage .b,.collage .d,.collage .e{grid-column:1/2;grid-row:auto}
+  .collage .a{aspect-ratio:1.45/1}.collage .b{aspect-ratio:1.06/1}.collage .d{aspect-ratio:1.44/1}.collage .e{aspect-ratio:1.95/1}
+  .collage .t{grid-column:1/2;grid-row:auto;margin:-4px 0}
+  .bar b{font-size:36px;min-width:104px}
+  .bar{padding:18px 18px;gap:14px}.bar:nth-child(2){margin-left:10px}.bar:nth-child(3){margin-left:20px}
+  .sv-opts.two,.sv-form .row{grid-template-columns:1fr}
+  .top .pill{display:none}
+  .found{padding:24px}
+}
+@media (prefers-reduced-motion:reduce){
+  .ticker div{animation:none}
+  html{scroll-behavior:auto}
+}
+
+.bar b{min-width:0;flex:0 0 auto;white-space:nowrap}
+.bar span{flex:1}
+@media (max-width:860px){.bar{flex-direction:column;align-items:flex-start;gap:6px}.bar b{font-size:34px}}
+
+.skip{margin-top:54px;background:#fff;color:#050608;border:3px solid #050608;border-radius:30px;box-shadow:10px 10px 0 #050608;padding:38px 40px;transform:rotate(-1deg);position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:34px;align-items:center}
+.skip .badge{position:absolute;top:-22px;right:30px;background:var(--gold);color:#050608;font-family:var(--display);text-transform:uppercase;font-size:20px;padding:8px 16px;border-radius:999px;border:3px solid #050608;transform:rotate(4deg);box-shadow:4px 4px 0 #050608}
+.skip h3{font-family:var(--display);text-transform:uppercase;font-size:clamp(36px,5vw,60px);line-height:1;color:var(--pink)}
+.skip p{margin-top:14px;font-size:17px;line-height:1.55;font-weight:600}
+.skip ol{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.skip li{display:flex;gap:12px;align-items:center;background:#f4f4f6;border-radius:16px;padding:12px 16px;font-weight:800;font-size:15px;border:2px solid #050608}
+.skip li i{font-style:normal;flex:0 0 30px;height:30px;border-radius:50%;background:#050608;color:var(--gold);display:flex;align-items:center;justify-content:center;font-family:var(--display);font-size:16px}
+.skip .acts{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.skip .acts a{display:inline-block;text-decoration:none;font-family:var(--display);text-transform:uppercase;font-size:22px;padding:15px 26px;border-radius:999px;border:3px solid #050608;box-shadow:5px 5px 0 #050608;transition:transform .15s}
+.skip .acts a:hover{transform:translate(-2px,-3px)}
+.skip .a1{background:var(--pink);color:#fff}.skip .a2{background:var(--gold);color:#050608}
+.skip .acts small{font-weight:700;font-size:13px;color:#555;flex:1 1 220px}
+.mini{color:var(--gold);font-weight:800;text-decoration:underline;text-underline-offset:3px}
+@media (max-width:860px){.skip{grid-template-columns:1fr;padding:30px 22px;transform:none}.skip .acts a{width:100%;text-align:center}}
+
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.skipl{position:absolute;left:-999px;top:8px;z-index:9999;background:#fff;color:#000;padding:10px 16px;border-radius:8px;font-weight:800;text-decoration:none}.skipl:focus{left:8px}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #050608;outline-offset:3px;box-shadow:0 0 0 6px #fff}
+.btn.pay.used{opacity:.55;pointer-events:none;cursor:default}
+</style>
+</head>
+<body>
+<a class="skipl" href="#main">Skip to main content</a>
+<div class="top" role="banner"><div class="wrap"><a href="index.html" class="logo-link" aria-label="The Vball Network, go to home page"><img src="images/logo.webp" alt="The Vball Network"></a><div class="pill">Semi-Private Lessons</div></div></div>
+
+<main id="main">
+<section class="hero" id="top">
+  <div class="shape s1" aria-hidden="true"></div><div class="shape s2" aria-hidden="true"></div>
+  <div class="wrap">
+    <div>
+      <div class="tag">The Vball Network · Delaware</div>
+      <h1>Who are you <em>training</em> <u>with?</u></h1>
+      <p class="sub">Tap one. It's 5 quick questions. We'll send <b>semi-private lesson details</b>. <br><span style="color:#9aa0ad;font-size:15px">(Playing yourself? Answer for you.)</span></p>
+      <div class="opts" id="heroOpts">
+        <button class="opt" style="--c:var(--pink);color:#fff" data-a="Friends"><span class="n">1</span><b>Friends</b><span>Better together</span></button>
+        <button class="opt" style="--c:var(--gold)" data-a="Teammates"><span class="n">2</span><b>Teammates</b><span>Level up as a unit</span></button>
+        <button class="opt" style="--c:var(--blue)" data-a="My sibling"><span class="n">3</span><b>My sibling</b><span>Train together</span></button>
+        <button class="opt" style="--c:var(--indigo)" data-a="Not sure yet"><span class="n">4</span><b>Not sure yet</b><span>Help me figure it out</span></button>
+        
+      </div>
+      <div class="micro"><span>Takes about 60 seconds</span><span>All levels welcome</span></div>
+    </div>
+    <div class="photo">
+      <div class="frame"><img src="f-semi-private-h.jpg" alt="Athletes training with Coach Nahla Vball Network" ></div>
+      <div class="sticker a">SMALL<br>group<small>built around you</small></div>
+      <div class="sticker b">3–5<br>athletes<small></small></div>
+    </div>
+  </div>
+  <div class="shape s3" aria-hidden="true">+</div>
+</section>
+
+<div class="ticker" aria-hidden="true"><div><span>SEMI-PRIVATE</span><i>●</i><span>SMALL GROUP</span><i>●</i><span>FRIENDS</span><i>●</i><span>TEAMMATES</span><i>●</i><span>SIBLINGS</span><i>●</i><span>SEMI-PRIVATE</span><i>●</i><span>SMALL GROUP</span><i>●</i><span>FRIENDS</span><i>●</i><span>TEAMMATES</span><i>●</i><span>SIBLINGS</span><i>●</i><span>SEMI-PRIVATE</span><i>●</i><span>SMALL GROUP</span><i>●</i><span>FRIENDS</span><i>●</i><span>TEAMMATES</span><i>●</i><span>SIBLINGS</span><i>●</i></div></div>
+
+<section class="block pink">
+  <div class="bignum" aria-hidden="true">01</div>
+  <div class="wrap grid2">
+    <div>
+      <span class="kick">Personal</span>
+      <h2>Small group. <span>Big attention.</span></h2>
+      <p class="big">Lessons for friends, teammates and siblings, built around your position, level and goals.</p>
+      <div class="chips"><span class="chip">Position-specific</span><span class="chip">Your level</span><span class="chip">Your goals</span></div>
+    </div>
+    <div class="frame" style="--fc:#050608;box-shadow:10px 10px 0 var(--gold);transform:rotate(-2.4deg)"><img src="f-semi-private-k.jpg" alt="Athletes training with Coach Nahla Vball Network" style="aspect-ratio:4/4.2"></div>
+  </div>
+</section>
+
+<section class="block gold">
+  <div class="bignum" aria-hidden="true">02</div>
+  <div class="wrap grid2">
+    <div>
+      <span class="kick">Better together</span>
+      <h2>Train with <span>people you trust.</span></h2>
+      <p class="big">Working with a friend or teammate makes reps more fun and keeps everyone accountable.</p>
+    </div>
+    <div class="bars"><div class="bar"><b>SMALL</b><span>Small-group coaching</span></div><div class="bar"><b>YOURS</b><span>Built around your goals</span></div><div class="bar"><b>TOGETHER</b><span>Friends, teammates, siblings</span></div></div>
+  </div>
+</section>
+
+<section class="block blue">
+  <div class="bignum" aria-hidden="true">03</div>
+  <div class="wrap">
+    <span class="kick">Community</span>
+    <h2>Good people <span>in your corner.</span></h2>
+    <p class="big" style="margin-bottom:38px">Coaches and athletes who want you to win.</p>
+    <div class="collage"><figure class="a f" style="--fc:var(--pink)"><img src="f-semi-private-a.jpg" alt="Coach Nahla Vball Network community moment" loading="lazy"></figure><figure class="b f" style="--fc:var(--gold)"><img src="f-semi-private-b.jpg" alt="Coach Nahla Vball Network community moment" loading="lazy"></figure><figure class="t"><div><b>100+</b><span>ATHLETES COACHED</span></div></figure><figure class="d f" style="--fc:#3B62E0"><img src="f-semi-private-d.jpg" alt="Coach Nahla Vball Network community moment" loading="lazy"></figure><figure class="e f" style="--fc:var(--indigo)"><img src="f-semi-private-e.jpg" alt="Coach Nahla Vball Network community moment" loading="lazy"></figure></div>
+  </div>
+</section>
+
+<section class="block dark">
+  <div class="wrap">
+    <span class="kick" style="color:var(--gold)">What to expect</span>
+    <h2 style="color:#fff">How lessons <span>work.</span></h2>
+    <div class="ways"><div class="way" style="--c:var(--pink);color:#fff"><b>Pick your crew</b><span>Friends, teammates or siblings.</span></div><div class="way" style="--c:#FFD21F"><b>Set your focus</b><span>Position, level and goals.</span></div><div class="way" style="--c:var(--indigo)"><b>Get coached</b><span>Direct attention and feedback.</span></div><div class="way" style="--c:var(--blue)"><b>Level up</b><span>Take it to the court.</span></div></div>
+    <div class="found">
+      <div>
+        <h3>Want to train every week?</h3>
+        <p>Memberships bundle weekly training, open gym and more. <span data-founding>Founding rate $119/mo (regularly $149) when you join before 01/01/27.</span></p>
+      </div>
+      <a class="sv-go" style="color:#050608;background:var(--gold);display:inline-block;text-decoration:none;text-align:center" href="https://app.joinit.com/o/the-vball-network" target="_blank" rel="noopener">Show Me Memberships →</a>
+    </div>
+  </div>
+</section>
+
+<section class="block pink" style="z-index:0;background:var(--pink);padding-bottom:150px">
+  <div class="wrap">
+    <span class="kick">Easy start</span>
+    <h2>Three steps. <span>That's it.</span></h2>
+    <div class="steps"><div class="step"><i>1</i><b>Answer a few questions</b><span>About a minute. No pressure.</span></div><div class="step"><i>2</i><b>Get the details</b><span>We'll message or email you lesson info.</span></div><div class="step"><i>3</i><b>Book your session</b><span>Bring your crew.</span></div></div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <h2>Ready? <em>One tap</em> to start.</h2>
+    <p style="position:relative;color:#cfd3dc;font-size:19px;margin-top:16px">Who are you training with?</p>
+    <div class="opts" id="finalOpts">
+      <button class="opt" style="--c:var(--pink);color:#fff" data-a="Friends"><span class="n">1</span><b>Friends</b><span>Better together</span></button>
+        <button class="opt" style="--c:var(--gold)" data-a="Teammates"><span class="n">2</span><b>Teammates</b><span>Level up as a unit</span></button>
+        <button class="opt" style="--c:var(--blue)" data-a="My sibling"><span class="n">3</span><b>My sibling</b><span>Train together</span></button>
+        <button class="opt" style="--c:var(--indigo)" data-a="Not sure yet"><span class="n">4</span><b>Not sure yet</b><span>Help me figure it out</span></button>
+        
+    </div>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">© 2026 Coach Nahla Vball Network · Delaware &amp; surrounding areas · <a href="mailto:coachnahlavball.net@gmail.com">coachnahlavball.net@gmail.com</a> · @thevballnet.work<br><a href="privacy.html">Privacy Policy</a> · <a href="no-recruiting.html">No-Recruiting Policy</a></div>
+</footer>
+
+<div id="survey" role="dialog" aria-modal="true" aria-label="Semi-Private Lessons">
+  <div id="svLive" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+  <div class="bgnum" id="svBg">1</div>
+  <div class="sv-top">
+    <img src="logo-solid.png" alt="The Vball Network">
+    <div class="sv-bar"><i id="svFill"></i></div>
+    <div class="sv-count" id="svCount">1 / 5</div>
+    <button class="sv-x" id="svClose" aria-label="Close">×</button>
+  </div>
+  <div class="sv-body" id="svBody"></div>
+</div>
+
+<script>
+(function(){
+  /* Formspree endpoint for this funnel. Change the ID here to send sign-ups to a different form. */
+  var FORMSPREE='https://formspree.io/f/mdekgywd';
+  var SOURCE='semi-private';
+  var INTEREST="Lessons";
+  var THANKS='thank-you.html';
+  var STEPS=[{"id": "training_with", "q": "Who are you training with?", "hint": "Pick the closest one.", "opts": [["Friends", "Better together"], ["Teammates", "Level up as a unit"], ["My sibling", "Train together"], ["Not sure yet", "Help me figure it out"]]}, {"id": "who", "q": "Who's this for?", "hint": "No wrong answers.", "two": true, "opts": [["My child"], ["Me"], ["My teen athlete"], ["Someone else"]]}, {"id": "level", "q": "Where are they in volleyball right now?", "hint": "Every level is welcome.", "opts": [["Brand new", "Never really played"], ["Just for fun", "Rec, gym class, or backyard"], ["On a team", "School or club team"], ["Going after it", "Competitive or college-bound"]]}, {"id": "group_size", "q": "How many athletes?", "hint": "Semi-private groups are 3 to 5 athletes.", "two": true, "opts": [["3"], ["4"], ["5"], ["Not sure yet"]]}, {"id": "contact", "form": true}];
+  var COLORS=[["#F1146E", "#fff"], ["#F6C400", "#050608"], ["#6FA0FF", "#050608"], ["#8A8FFF", "#050608"], ["#F1146E", "#fff"]];
+  var answers={}, idx=0;
+  var $s=document.getElementById('survey'), $b=document.getElementById('svBody'),
+      $fill=document.getElementById('svFill'), $cnt=document.getElementById('svCount'), $bg=document.getElementById('svBg');
+  var KEYS='ABCDEF';
+  function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function openSurvey(){$s.classList.add('open');document.body.style.overflow='hidden'}
+  function closeSurvey(){$s.classList.remove('open');document.body.style.overflow=''}
+  function setBg(i){var c=COLORS[Math.min(i,COLORS.length-1)];$s.style.setProperty('--sc',c[0]);$s.style.setProperty('--st',c[1]);$bg.textContent=Math.min(i+1,STEPS.length)}
+  function render(){
+    var st=STEPS[idx]; setBg(idx);
+    $cnt.textContent=(idx+1)+' / '+STEPS.length;
+    $fill.style.width=(((idx+1)/STEPS.length)*100)+'%';
+    var h='<div class="fade">';
+    if(st.form){
+      h+='<h2 class="sv-q">Where should we send semi-private lesson details?</h2>';
+      h+='<p class="sv-hint">Last step. We\'ll reach out with details.</p>';
+      h+='<form class="sv-form" id="svForm" novalidate>'
+        +'<div class="row"><div><label for="f1">First name</label><input id="f1" name="first_name" autocomplete="given-name" required></div>'
+        +'<div><label for="f2">Last name</label><input id="f2" name="last_name" autocomplete="family-name" required></div></div>'
+        +'<div><label for="f3">Email</label><input id="f3" type="email" name="email" autocomplete="email" required></div>'
+        +'<div><label for="f6">City or town</label><input id="f6" name="city" autocomplete="address-level2" placeholder="Middletown, Newark, Wilmington..." required></div>'
+        +'<div class="row"><div><label for="f4">Phone (optional)</label><input id="f4" type="tel" name="phone" autocomplete="tel"></div>'
+        +'<div><label for="f5">Athlete\'s age</label><select id="f5" name="age" required><option value="">Choose</option><option>5 to 8</option><option>9 to 12</option><option>13 to 15</option><option>16 to 18</option><option>19 to 29</option><option>30+</option></select></div></div>'
+        +'<div class="sv-club" role="group" aria-labelledby="svClubL"><span class="lbl" id="svClubL">Player club status (check one)</span>'
+        +'<label class="sv-ck"><input type="checkbox" data-cs="Not committed to a club team"><span>Not committed to a club team</span></label>'
+        +'<label class="sv-ck"><input type="checkbox" data-cs="Only plays for school"><span>Only plays for school</span></label>'
+        +'<label class="sv-ck"><input type="checkbox" data-cs="Committed to a club"><span>Committed to a club</span></label></div>'
+        +'<div id="svClubWrap" style="display:none"><label for="f8">Which club are you currently at?</label><input id="f8" name="club_name" placeholder="Club name"><p class="sv-fine" style="margin-top:8px">Players committed to another club need a signed Club Director Permission Form for camps and lessons, and some programs have limits during the competition season. We will walk you through it.</p></div>'
+        +'<div id="svRefNames"><div class="row"><div><label for="fr1">Referrer first name (optional)</label><input id="fr1" name="referrer_first" placeholder="Who referred you?" autocomplete="off"></div>'
+        +'<div><label for="fr2">Referrer last name or initial (optional)</label><input id="fr2" name="referrer_last" placeholder="Last name or initial" autocomplete="off"></div></div>'
+        +'<p class="sv-fine" style="margin-top:8px">Have a referral code instead? <a href="#" id="svToCode" style="color:inherit;text-decoration:underline;font-weight:700">Click to enter it.</a></p></div>'
+        +'<div id="svRefCode" style="display:none"><label for="fr3">Referral code</label><input id="fr3" name="referral_code" placeholder="Enter your code" autocomplete="off">'
+        +'<p class="sv-fine" style="margin-top:8px">No code? <a href="#" id="svToName" style="color:inherit;text-decoration:underline;font-weight:700">Click to enter their name instead.</a></p></div>'
+        +'<label class="sv-ck"><input type="checkbox" id="svAgree" name="agreement" required><span>I have read and agree to the Vball Network <a href="no-recruiting.html" target="_blank" rel="noopener">Player &amp; Parent No-Recruiting Agreement</a> (no recruiting, no pressure about clubs).</span></label>'
+        +'<div class="sv-err" id="svErr"></div>'
+        +'<button class="sv-go" id="svSubmit" type="submit">Send It →</button>'
+        +'<p class="sv-fine">By submitting, you\'re showing interest in The Vball Network and agree we can contact you about this. We\'ll respond within 48 hours. No payment is taken here. Sessions are run by a trusted VBN coach or staff member. All information will be verified upon arrival.</p>'
+        +'</form>';
+    }else{
+      h+='<h2 class="sv-q">'+esc(st.q)+'</h2><p class="sv-hint">'+esc(st.hint)+'</p>';
+      h+='<div class="sv-opts'+(st.two?' two':'')+'">';
+      st.opts.forEach(function(o,i){
+        var sel=answers[st.id]===o[0]?' sel':'';
+        h+='<button class="sv-o'+sel+'" data-i="'+i+'"><span class="k">'+KEYS[i]+'</span><span>'+esc(o[0])+(o[1]?'<small>'+esc(o[1])+'</small>':'')+'</span></button>';
+      });
+      h+='</div>';
+    }
+    if(idx>0) h+='<button class="sv-back" id="svBack">← Back</button>';
+    h+='</div>';
+    $b.innerHTML=h; $s.scrollTop=0;
+    var bk=document.getElementById('svBack'); if(bk)bk.onclick=function(){idx--;render()};
+    if(st.form){
+      document.getElementById('svForm').addEventListener('submit',submit);
+      (function(){var rn=document.getElementById('svRefNames'),rc=document.getElementById('svRefCode'),tc=document.getElementById('svToCode'),tn=document.getElementById('svToName');if(rn&&rc&&tc&&tn){if(document.getElementById('fr3').value){rn.style.display='none';rc.style.display='block'}tc.addEventListener('click',function(e){e.preventDefault();rn.style.display='none';rc.style.display='block';document.getElementById('fr3').focus()});tn.addEventListener('click',function(e){e.preventDefault();rc.style.display='none';rn.style.display='block';document.getElementById('fr1').focus()})}})();
+      (function(){var cs=document.querySelectorAll('#svForm input[data-cs]'),wrap=document.getElementById('svClubWrap');cs.forEach(function(c){c.addEventListener('change',function(){if(c.checked)cs.forEach(function(o){if(o!==c)o.checked=false});var on=document.querySelector('#svForm input[data-cs]:checked');var show=!!on&&on.getAttribute('data-cs')==='Committed to a club';wrap.style.display=show?'block':'none';var i=document.getElementById('f8');if(i)i.required=show})})})();
+      setTimeout(function(){var f=document.getElementById('f1');f&&f.focus({preventScroll:true})},200);
+    }else{
+      $b.querySelectorAll('.sv-o').forEach(function(btn){
+        btn.onclick=function(){
+          var o=st.opts[+btn.dataset.i]; answers[st.id]=o[0];
+          $b.querySelectorAll('.sv-o').forEach(function(x){x.classList.remove('sel')}); btn.classList.add('sel');
+          setTimeout(function(){idx++;render()},280);
+        };
+      });
+    }
+  }
+  var __lastSub=0;
+  function submit(e){
+    e.preventDefault();
+    var f=e.target, err=document.getElementById('svErr'), btn=document.getElementById('svSubmit');
+    var first=f.first_name.value.trim(), last=f.last_name.value.trim(), email=f.email.value.trim(), city=f.city.value.trim();
+    if(!first||!last||!city||!f.age.value||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+      err.style.display='block'; err.textContent='Add your first name, last name, city, athlete\'s age and a valid email so we can reach you.'; return;
+    }
+    var csEl=f.querySelector('input[data-cs]:checked'), clubStatus=csEl?csEl.getAttribute('data-cs'):'', clubName=(f.club_name?f.club_name.value.trim():'');
+    if(!clubStatus){err.style.display='block'; err.textContent='Check your player\'s club status.'; return}
+    if(clubStatus==='Committed to a club'&&!clubName){err.style.display='block'; err.textContent='Tell us which club you are currently at.'; return}
+    if(!f.agreement.checked){err.style.display='block'; err.textContent='Please check the box to agree to the No-Recruiting Agreement.'; return}
+    if(Date.now()-__lastSub<5000){return}
+    __lastSub=Date.now();
+    err.style.display='none'; btn.disabled=true; btn.textContent='Sending...';
+    var payload={source:SOURCE,interest:INTEREST,_subject:'New Vball Network funnel sign-up: '+INTEREST,
+      name:first+' '+last,first_name:first,last_name:last,email:email,phone:f.phone.value.trim(),city:city,age:f.age.value};
+    STEPS.forEach(function(s){if(!s.form&&answers[s.id])payload[s.id]=answers[s.id]});
+    payload.club_status=clubStatus;payload.club_name=(clubStatus==='Committed to a club'?clubName:'');payload.no_recruiting_agreement='Agreed: Player & Parent No-Recruiting Agreement';
+    var _refCode=document.getElementById('svRefCode').style.display!=='none';payload.referrer_first=_refCode?'':f.referrer_first.value.trim();payload.referrer_last=_refCode?'':f.referrer_last.value.trim();payload.referral_code=_refCode?f.referral_code.value.trim():'';
+    fetch(FORMSPREE,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(payload)})
+      .then(function(r){if(!r.ok)throw new Error('bad');try{sessionStorage.setItem('vbn_lead',JSON.stringify({f:first,l:last,e:email}))}catch(x){}; (window.__vbnClear&&window.__vbnClear());window.location.href=THANKS+'?name='+encodeURIComponent(first)})
+      .catch(function(){
+        setTimeout(function(){btn.disabled=false; btn.textContent='Send It →'},Math.max(0,5000-(Date.now()-__lastSub)));
+        err.style.display='block';
+        err.innerHTML='Something went wrong sending that. Please try again, or email <b>coachnahlavball.net@gmail.com</b> and we\'ll help you directly.';
+      });
+  }
+  function begin(answer){
+    answers={}; idx=0; openSurvey();
+    if(answer){answers[STEPS[0].id]=answer; idx=1}
+    render();
+  }
+  document.querySelectorAll('.opts .opt').forEach(function(b){b.addEventListener('click',function(){begin(b.dataset.a)})});
+  document.querySelectorAll('[data-open]').forEach(function(b){b.addEventListener('click',function(){begin(null)})});
+  document.getElementById('svClose').onclick=closeSurvey;
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&$s.classList.contains('open'))closeSurvey()});
+
+  /* ---- saved progress, back-button handling, screen reader support ---- */
+  var SK='vbn_survey_'+location.pathname.split('/').pop().replace('.html','');
+  var userClosed=false, pushed=false, opener=null, savedFields={};
+  function fieldVals(){var o={},f=document.getElementById('svForm');if(f){f.querySelectorAll('input,select,textarea').forEach(function(e){if(e.name)o[e.name]=e.value})}return o}
+  function load(){try{var d=JSON.parse(localStorage.getItem(SK)||'null');if(d&&d.a&&Date.now()-d.t<864e5)return d}catch(e){}return null}
+  function save(){try{if(document.getElementById('svForm'))savedFields=fieldVals();localStorage.setItem(SK,JSON.stringify({a:answers,i:idx,t:Date.now(),f:savedFields,x:userClosed}))}catch(e){}}
+  window.__vbnClear=function(){try{localStorage.removeItem(SK)}catch(e){}};
+  var _render=render;
+  render=function(){
+    _render();
+    var q=$b.querySelector('.sv-q');
+    if(q){q.id='svQ';q.setAttribute('tabindex','-1')}
+    var grp=$b.querySelector('.sv-opts');if(grp){grp.setAttribute('role','group');grp.setAttribute('aria-labelledby','svQ')}
+    $b.querySelectorAll('.sv-o').forEach(function(b){b.setAttribute('aria-pressed',b.classList.contains('sel')?'true':'false')});
+    $b.querySelectorAll('.sv-o .k').forEach(function(k){k.setAttribute('aria-hidden','true')});
+    var bar=document.querySelector('.sv-bar');
+    if(bar){bar.setAttribute('role','progressbar');bar.setAttribute('aria-label','Survey progress');bar.setAttribute('aria-valuemin','1');bar.setAttribute('aria-valuemax',String(STEPS.length));bar.setAttribute('aria-valuenow',String(idx+1));bar.setAttribute('aria-valuetext','Step '+(idx+1)+' of '+STEPS.length)}
+    $cnt.setAttribute('aria-hidden','true');$bg.setAttribute('aria-hidden','true');
+    var live=document.getElementById('svLive');if(live)live.textContent='Step '+(idx+1)+' of '+STEPS.length+'. '+(q?q.textContent:'');
+    var form=document.getElementById('svForm');
+    if(form){
+      Object.keys(savedFields||{}).forEach(function(n){var e=form.elements[n];if(e&&savedFields[n]&&!e.value)e.value=savedFields[n]});
+      form.addEventListener('input',save);form.addEventListener('change',save);
+      var err=document.getElementById('svErr');if(err)err.setAttribute('role','alert');
+      form.querySelectorAll('[required]').forEach(function(e){e.setAttribute('aria-required','true')});
+      form.addEventListener('submit',function(){['first_name','last_name','email','city','age'].forEach(function(n){var e=form.elements[n];if(!e)return;var bad=!e.value.trim()||(n==='email'&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e.value.trim()));e.setAttribute('aria-invalid',bad?'true':'false');if(bad)e.setAttribute('aria-describedby','svErr');else e.removeAttribute('aria-describedby')})});
+    }else if(q){q.focus({preventScroll:true})}
+    save();
+  };
+  var _open=openSurvey;
+  openSurvey=function(){
+    opener=document.activeElement;
+    _open();
+    Array.prototype.forEach.call(document.body.children,function(el){if(el!==$s&&el.tagName!=='SCRIPT')el.setAttribute('inert','')});
+    if(!pushed){try{history.pushState({vbnSurvey:1},'');pushed=true}catch(e){}}
+  };
+  var _close=closeSurvey;
+  closeSurvey=function(fromPop){
+    userClosed=true;save();
+    _close();
+    Array.prototype.forEach.call(document.body.children,function(el){el.removeAttribute('inert')});
+    if(opener&&opener.focus){try{opener.focus()}catch(e){}}
+    if(pushed&&fromPop!==true){pushed=false;try{history.back()}catch(e){}}else{pushed=false}
+  };
+  document.getElementById('svClose').onclick=function(){closeSurvey()};
+  window.addEventListener('popstate',function(){if($s.classList.contains('open')){pushed=false;closeSurvey(true)}});
+  var _begin=begin;
+  begin=function(answer){
+    var d=load();
+    if(d&&Object.keys(d.a||{}).length){
+      answers=d.a;savedFields=d.f||{};
+      if(answer)answers[STEPS[0].id]=answer;
+      var k=0;while(k<STEPS.length-1&&!STEPS[k].form&&answers[STEPS[k].id])k++;
+      idx=k;userClosed=false;openSurvey();render();
+    }else{savedFields={};_begin(answer)}
+  };
+  document.querySelectorAll('.opts').forEach(function(g){g.setAttribute('role','group');g.setAttribute('aria-label',STEPS[0].q)});
+  document.querySelectorAll('.opt .n').forEach(function(n){n.setAttribute('aria-hidden','true')});
+  (function(){var d=load();if(d&&!d.x&&Object.keys(d.a||{}).length){answers=d.a;savedFields=d.f||{};idx=Math.min(d.i||0,STEPS.length-1);openSurvey();render()}})();
+})();
+</script>
+<script>/*founding-expiry*/(function(){try{if(new Date()<new Date(2027,0,1))return;document.querySelectorAll("[data-founding]").forEach(function(e){e.style.display="none"});document.querySelectorAll("[data-after]").forEach(function(e){e.innerHTML=e.getAttribute("data-after")})}catch(x){}})();</script>
+</body>
+</html>
